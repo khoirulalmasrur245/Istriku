@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>💕 Untuk Istriku Tersayang</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+    
+    <style>
+        /* ========== RESET & GLOBAL ========== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ffe0ec, #ffb6c1, #ff85a2, #ff6b8a);
+            background-size: 400% 400%;
+            animation: gradientBG 8s ease-in-out infinite alternate;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* ========== BINTANG PINK ========== */
+        .stars-pink {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .star-pink {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: twinklePink var(--duration) ease-in-out infinite alternate;
+            box-shadow: 0 0 10px rgba(255, 105, 180, 0.3);
+        }
+        @keyframes twinklePink {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.3); }
+        }
+        
+        /* ========== BUBBLE LOVE ========== */
+        .bubbles-pink {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .bubble-pink {
+            position: absolute;
+            bottom: -100px;
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            animation: risePink var(--speed) linear infinite;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+        }
+        .bubble-pink::before {
+            content: '💕';
+            position: absolute;
+            font-size: 16px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.5;
+        }
+        @keyframes risePink {
+            0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 0.3; }
+            100% { transform: translateY(-120vh) scale(1.3) rotate(720deg); opacity: 0; }
+        }
+        
+        /* ========== FLOATING HEARTS ========== */
+        .floating-hearts-pink {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .floating-heart-pink {
+            position: absolute;
+            font-size: 24px;
+            animation: floatHeartPink var(--duration) linear infinite;
+            opacity: 0.2;
+            filter: drop-shadow(0 0 6px rgba(255,105,180,0.3));
+        }
+        @keyframes floatHeartPink {
+            0% { transform: translateY(100vh) rotate(0deg) scale(0.5); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-20vh) rotate(720deg) scale(1); opacity: 0; }
+        }
+        
+        /* ========== KONTEN UTAMA ========== */
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+            max-width: 700px;
+            width: 100%;
+            animation: fadeInUp 1.5s ease forwards;
+        }
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        /* ========== KARTU ROMANTIS ========== */
+        .card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 48px;
+            padding: 40px 28px 36px;
+            box-shadow: 0 30px 80px rgba(255, 105, 180, 0.2), 0 0 60px rgba(255, 105, 180, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.08), transparent 60%);
+            pointer-events: none;
+        }
+        
+        /* ========== GLOW RING ========== */
+        .glow-ring-pink {
+            position: absolute;
+            top: -30%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150%;
+            height: 60%;
+            background: radial-gradient(ellipse, rgba(255, 105, 180, 0.15), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: pulseGlowPink 3s ease-in-out infinite alternate;
+        }
+        @keyframes pulseGlowPink {
+            0% { opacity: 0.5; transform: translateX(-50%) scale(0.9); }
+            100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+        }
+        
+        /* ========== ICON LOVE UTAMA ========== */
+        .love-icon-main {
+            font-size: 72px;
+            display: block;
+            margin-bottom: 8px;
+            animation: heartbeatPink 1.4s ease-in-out infinite;
+            cursor: pointer;
+            filter: drop-shadow(0 0 20px rgba(255,105,180,0.4));
+        }
+        @keyframes heartbeatPink {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.2); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.15); }
+            56% { transform: scale(1); }
+        }
+        
+        /* ========== TULISAN UTAMA ========== */
+        .main-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 38px;
+            line-height: 1.2;
+            color: #fff;
+            text-shadow: 0 4px 20px rgba(255,105,180,0.3);
+            margin-bottom: 6px;
+            position: relative;
+            z-index: 2;
+        }
+        .main-title .highlight {
+            color: #fff;
+            text-shadow: 0 0 30px rgba(255,255,255,0.3);
+        }
+        
+        /* ========== SUB TITLE ========== */
+        .sub-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+            letter-spacing: 2px;
+            margin: 4px 0 8px;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .sub-title .highlight-pink {
+            color: #fff;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+        
+        /* ========== DEKLARASI CINTA SPESIAL ========== */
+        .love-declaration {
+            font-family: 'Great Vibes', cursive;
+            font-size: 32px;
+            line-height: 1.3;
+            background: linear-gradient(135deg, #fff, #ffd1dc, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(255,255,255,0.15);
+            margin: 8px 0 10px;
+            position: relative;
+            z-index: 2;
+            letter-spacing: 1px;
+        }
+        .love-declaration .name-wife {
+            color: #ffd1dc;
+            -webkit-text-fill-color: #ffd1dc;
+            font-weight: 700;
+            text-shadow: 0 0 30px rgba(255,105,180,0.3);
+        }
+        .love-declaration .name-husband {
+            color: #fff;
+            -webkit-text-fill-color: #fff;
+            font-weight: 700;
+            text-shadow: 0 0 30px rgba(255,255,255,0.2);
+        }
+        .love-declaration .sub-declaration {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            -webkit-text-fill-color: rgba(255,255,255,0.7);
+            display: block;
+            margin-top: 4px;
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+        
+        /* ========== DECORATION LINE ========== */
+        .decor-line-pink {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #fff, transparent);
+            margin: 12px auto;
+            border-radius: 10px;
+            opacity: 0.6;
+        }
+        
+        /* ========== PESAN UTAMA ========== */
+        .message {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 400;
+            line-height: 1.9;
+            max-width: 480px;
+            margin: 10px auto 0;
+            position: relative;
+            z-index: 2;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .message strong {
+            font-weight: 700;
+            color: #fff;
+        }
+        .message .emoji-big {
+            font-size: 28px;
+            display: inline-block;
+        }
+        
+        /* ========== TOMBOL KEMBANG API ========== */
+        .firework-btn {
+            margin: 18px auto 12px;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 60px;
+            font-size: 18px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 30px rgba(255,105,180,0.15);
+            position: relative;
+            z-index: 2;
+            font-family: 'Poppins', sans-serif;
+        }
+        .firework-btn:active { transform: scale(0.95); }
+        .firework-btn:hover { background: rgba(255, 255, 255, 0.35); }
+        
+        /* ========== GRID KATA-KATA CINTA ========== */
+        .love-words-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 10px;
+            margin: 16px 0 8px;
+            position: relative;
+            z-index: 2;
+        }
+        .love-word-btn {
+            padding: 10px 12px;
+            border: none;
+            border-radius: 60px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: 'Poppins', sans-serif;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .love-word-btn:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.3); }
+        .love-word-btn:hover { background: rgba(255, 255, 255, 0.25); }
+        
+        /* ========== MUSIC PLAYER ========== */
+        .music-player {
+            position: fixed;
+            bottom: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 99;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            padding: 10px 24px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+        .music-player.show {
+            opacity: 1;
+        }
+        .music-player .music-icon {
+            font-size: 20px;
+            animation: spinMusic 4s linear infinite;
+        }
+        @keyframes spinMusic {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .music-player .music-title {
+            font-size: 13px;
+            color: rgba(255,255,255,0.9);
+            font-weight: 400;
+        }
+        .music-player .music-title strong {
+            font-weight: 600;
+            color: #fff;
+        }
+        .music-player .music-control {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: 0.3s;
+        }
+        .music-player .music-control:hover { opacity: 1; }
+        
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 480px) {
+            .card { padding: 30px 18px 26px; border-radius: 32px; }
+            .main-title { font-size: 28px; }
+            .sub-title { font-size: 15px; }
+            .love-declaration { font-size: 24px; }
+            .love-declaration .sub-declaration { font-size: 13px; }
+            .message { font-size: 14px; line-height: 1.7; }
+            .love-icon-main { font-size: 54px; }
+            .firework-btn { font-size: 15px; padding: 12px 24px; }
+            .love-word-btn { font-size: 12px; padding: 8px 10px; }
+            .music-player { padding: 8px 16px; font-size: 12px; bottom: 60px; }
+            .music-player .music-title { font-size: 11px; }
+        }
+        @media (max-width: 360px) {
+            .main-title { font-size: 22px; }
+            .love-declaration { font-size: 20px; }
+            .love-words-grid { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+        }
+        
+        /* ========== FOOTER ========== */
+        .footer-credit-pink {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 2px;
+            font-weight: 300;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        /* ========== KEMBANG API / PARTIKEL ========== */
+        .firework-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            font-size: 28px;
+            animation: fireworkBurst 1.2s ease-out forwards;
+        }
+        @keyframes fireworkBurst {
+            0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(720deg); opacity: 0; }
+        }
+        
+        /* ========== TOAST / POPUP ========== */
+        .toast-pink {
+            position: fixed;
+            bottom: 130px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(16px);
+            padding: 12px 28px;
+            border-radius: 60px;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            opacity: 0;
+            transition: all 0.4s ease;
+            pointer-events: none;
+            z-index: 999;
+            white-space: nowrap;
+            max-width: 90%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+        .toast-pink.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== BINTANG PINK ===== -->
+    <div class="stars-pink" id="starsPink"></div>
+
+    <!-- ===== BUBBLE LOVE ===== -->
+    <div class="bubbles-pink" id="bubblesPink"></div>
+
+    <!-- ===== FLOATING HEARTS ===== -->
+    <div class="floating-hearts-pink" id="floatingHeartsPink"></div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast-pink" id="toastPink">💕</div>
+
+    <!-- ===== MUSIC PLAYER ===== -->
+    <div class="music-player" id="musicPlayer">
+        <span class="music-icon">🎹</span>
+        <span class="music-title">
+            <strong>🎹</strong> Piano Romantis untuk Istriku
+        </span>
+        <button class="music-control" id="musicToggle" title="Play/Pause">⏸️</button>
+    </div>
+
+    <!-- ===== KONTEN UTAMA ===== -->
+    <div class="container">
+        <div class="card">
+            <div class="glow-ring-pink"></div>
+
+            <!-- Icon Hati (ditekan = kembang api) -->
+            <span class="love-icon-main" id="heartMain">❤️</span>
+
+            <!-- Judul -->
+            <div class="main-title">
+                Hai <span class="highlight">Istriku</span>
+            </div>
+
+            <!-- DEKLARASI CINTA SPESIAL -->
+            <div class="love-declaration">
+                I Love You <span class="name-wife">Istriku</span><br />
+                Wahai <span class="name-wife">Natasha Putri</span>
+                <span class="sub-declaration">
+                    💕 Dari Suamimu yang Paling Ganteng 💕<br />
+                    <span class="name-husband">Khoirul Al Masrur</span>
+                </span>
+            </div>
+
+            <div class="sub-title">
+                Aku Sayang Banget Sama <span class="highlight-pink">Ayang</span> 💕
+            </div>
+
+            <div class="decor-line-pink"></div>
+
+            <!-- Pesan Utama -->
+            <div class="message">
+                Semoga keluarga kita menjadi keluarga yang <strong>sakinah, mawadah, warahmah</strong> ya 🤲<br />
+                Tetap selalu menjadi <strong>istri solehah</strong> ku sayang 💖
+                <br /><br />
+                <span class="emoji-big">😘💋❤️💕💗</span>
+            </div>
+
+            <div class="decor-line-pink"></div>
+
+            <!-- Tombol Kembang Api -->
+            <button class="firework-btn" id="fireworkBtn">
+                <span>🎆</span> Tekan untuk Kembang Api Hati <span>💖</span>
+            </button>
+
+            <!-- Grid Kata-Kata Cinta -->
+            <div class="love-words-grid" id="loveWordsGrid">
+                <button class="love-word-btn" data-msg="Kamu adalah segalanya bagiku ❤️">💕 Kamu Segalanya</button>
+                <button class="love-word-btn" data-msg="Cintaku padamu tak terbatas 🌹">🌹 Cinta Tak Terbatas</button>
+                <button class="love-word-btn" data-msg="Setiap hari bersamamu adalah hadiah 🎁">🎁 Hadiah Terindah</button>
+                <button class="love-word-btn" data-msg="Aku bangga punya istri sepertimu 💎">💎 Istri Terbaik</button>
+                <button class="love-word-btn" data-msg="Kamu adalah cahaya dalam hidupku ✨">✨ Cahaya Hidupku</button>
+                <button class="love-word-btn" data-msg="I Love You More Than Anything 💖">💖 I Love You More</button>
+                <button class="love-word-btn" data-msg="Terima kasih sudah menjadi istriku 🙏">🙏 Terima Kasih</button>
+                <button class="love-word-btn" data-msg="Kamu adalah doa yang terkabul 🤲">🤲 Doa Terkabul</button>
+            </div>
+
+            <div style="margin-top:10px;font-size:32px;letter-spacing:10px;opacity:0.3;color:#fff;">
+                😘 💋 ❤️ 💕 💗
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-credit-pink">made with ❤️ · untuk istriku tercinta</div>
+
+    <script>
+        // ================================================================
+        // WEBSITE ROMANTIS UNTUK ISTRI — FULL JAVASCRIPT 100% JADI
+        // ================================================================
+
+        // --- BINTANG PINK ---
+        const starsContainer = document.getElementById('starsPink');
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement('div');
+            star.className = 'star-pink';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', (2 + Math.random() * 4) + 's');
+            star.style.width = (2 + Math.random() * 5) + 'px';
+            star.style.height = star.style.width;
+            star.style.animationDelay = (Math.random() * 5) + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // --- BUBBLE LOVE ---
+        const bubblesContainer = document.getElementById('bubblesPink');
+        for (let i = 0; i < 25; i++) {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble-pink';
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.setProperty('--speed', (8 + Math.random() * 14) + 's');
+            bubble.style.animationDelay = (Math.random() * 10) + 's';
+            const size = 15 + Math.random() * 30;
+            bubble.style.width = size + 'px';
+            bubble.style.height = size + 'px';
+            bubble.style.opacity = 0.1 + Math.random() * 0.2;
+            bubblesContainer.appendChild(bubble);
+        }
+
+        // --- FLOATING HEARTS ---
+        const heartsContainer = document.getElementById('floatingHeartsPink');
+        const heartSymbols = ['❤️', '💕', '💗', '💖', '♥️', '💝', '💘'];
+        for (let i = 0; i < 40; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart-pink';
+            heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.setProperty('--duration', (12 + Math.random() * 20) + 's');
+            heart.style.animationDelay = (Math.random() * 15) + 's';
+            heart.style.fontSize = (16 + Math.random() * 28) + 'px';
+            heart.style.opacity = 0.1 + Math.random() * 0.2;
+            heartsContainer.appendChild(heart);
+        }
+
+        // ================================================================
+        // 🎹 LAGU PIANO ROMANTIS OTOMATIS
+        // ================================================================
+
+        let audio = null;
+        let isPlaying = false;
+        const musicPlayer = document.getElementById('musicPlayer');
+        const musicToggle = document.getElementById('musicToggle');
+
+        // Menggunakan lagu piano instrumental romantis (bebas royalti)
+        // Sumber: SoundHelix - Piano instrumental
+        const PIANO_SONG_URL = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3';
+
+        function initMusic() {
+            try {
+                audio = new Audio(PIANO_SONG_URL);
+                audio.loop = true;
+                audio.volume = 0.45; // Volume lebih pelan untuk piano
+                
+                const playPromise = audio.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        isPlaying = true;
+                        musicPlayer.classList.add('show');
+                        musicToggle.textContent = '⏸️';
+                        showToastPink('🎹 Alunan piano romantis untuk istriku 💕');
+                        console.log('🎹 Piano romantis berjalan!');
+                    }).catch(() => {
+                        musicPlayer.classList.add('show');
+                        musicToggle.textContent = '▶️';
+                        showToastPink('🎹 Tap play untuk mendengar piano');
+                        console.log('🎹 Autoplay diblokir, tap play manual.');
+                    });
+                }
+            } catch (e) {
+                console.log('🎹 Error piano:', e);
+                musicPlayer.classList.add('show');
+                musicToggle.textContent = '▶️';
+            }
+        }
+
+        // --- TOMBOL PLAY/PAUSE ---
+        musicToggle.addEventListener('click', function() {
+            if (!audio) {
+                try {
+                    audio = new Audio(PIANO_SONG_URL);
+                    audio.loop = true;
+                    audio.volume = 0.45;
+                } catch (e) {
+                    showToastPink('⚠️ Gagal memutar piano');
+                    return;
+                }
+            }
+
+            if (isPlaying) {
+                audio.pause();
+                isPlaying = false;
+                this.textContent = '▶️';
+                showToastPink('⏸️ Piano dijeda');
+            } else {
+                const playPromise = audio.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        isPlaying = true;
+                        this.textContent = '⏸️';
+                        showToastPink('🎹 Piano diputar! 💕');
+                    }).catch(() => {
+                        showToastPink('⚠️ Tap lagi untuk memutar');
+                    });
+                }
+            }
+        });
+
+        // --- JALANKAN PIANO SAAT HALAMAN DIMUAT ---
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(initMusic, 600);
+        });
+
+        // --- KLIK DI MANA SAJA UNTUK MEMULAI (jika autoplay diblokir) ---
+        document.addEventListener('click', function firstClick() {
+            if (!isPlaying && audio) {
+                const playPromise = audio.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        isPlaying = true;
+                        musicToggle.textContent = '⏸️';
+                        showToastPink('🎹 Piano cinta diputar! 💖');
+                    }).catch(() => {});
+                }
+            }
+            document.removeEventListener('click', firstClick);
+        }, { once: true });
+
+        // ================================================================
+        // 🎆 KEMBANG API / PERCIKAN HATI
+        // ================================================================
+
+        function createFirework(x, y) {
+            const hearts = ['❤️', '💕', '💗', '💖', '♥️', '💝', '💘', '😘', '💋'];
+            const colors = ['#ff6b8a', '#ff85a2', '#ffb6c1', '#ffd1dc', '#ff9a9e', '#fbc2eb'];
+            
+            for (let i = 0; i < 35; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'firework-particle';
+                particle.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                
+                const angle = Math.random() * 2 * Math.PI;
+                const distance = 80 + Math.random() * 200;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance - 50;
+                
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.setProperty('--tx', tx + 'px');
+                particle.style.setProperty('--ty', ty + 'px');
+                particle.style.fontSize = (18 + Math.random() * 30) + 'px';
+                particle.style.color = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.textShadow = '0 0 20px rgba(255,105,180,0.5)';
+                
+                document.body.appendChild(particle);
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, 1400);
+            }
+        }
+
+        // --- KEMBANG API DARI TOMBOL ---
+        document.getElementById('fireworkBtn').addEventListener('click', function(e) {
+            const rect = this.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            createFirework(x, y);
+            setTimeout(() => {
+                createFirework(window.innerWidth / 2, window.innerHeight / 3);
+            }, 200);
+            setTimeout(() => {
+                createFirework(window.innerWidth / 3, window.innerHeight / 2);
+            }, 400);
+            setTimeout(() => {
+                createFirework(window.innerWidth * 2 / 3, window.innerHeight / 2);
+            }, 600);
+            showToastPink('🎆 Kembang Api Cinta untuk Istriku! 💖');
+        });
+
+        // --- KEMBANG API DARI HATI UTAMA ---
+        document.getElementById('heartMain').addEventListener('click', function(e) {
+            const rect = this.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            createFirework(x, y);
+            setTimeout(() => {
+                createFirework(window.innerWidth / 2, window.innerHeight / 3);
+            }, 300);
+            showToastPink('💖 Kamu adalah segalanya, Istriku!');
+        });
+
+        // --- KEMBANG API SAAT KLIK DI MANA SAJA (DOBEL KLIK) ---
+        document.addEventListener('dblclick', function(e) {
+            createFirework(e.clientX, e.clientY);
+            showToastPink('💕 Cintaku untukmu tak terbatas!');
+        });
+
+        // ================================================================
+        // 📝 KATA-KATA CINTA (TOMBOB GRID)
+        // ================================================================
+
+        document.querySelectorAll('.love-word-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const msg = this.dataset.msg;
+                showToastPink('💖 ' + msg);
+                
+                const rect = this.getBoundingClientRect();
+                const x = rect.left + rect.width / 2;
+                const y = rect.top + rect.height / 2;
+                for (let i = 0; i < 12; i++) {
+                    setTimeout(() => {
+                        createFirework(x + (Math.random() - 0.5) * 100, y + (Math.random() - 0.5) * 100);
+                    }, i * 80);
+                }
+            });
+        });
+
+        // ================================================================
+        // 🔔 TOAST / POPUP
+        // ================================================================
+
+        function showToastPink(msg) {
+            const toast = document.getElementById('toastPink');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => toast.classList.remove('show'), 2800);
+        }
+
+        // ================================================================
+        // 🎹 EFEK MUSIK (TOMbol SPASI)
+        // ================================================================
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === ' ' || e.key === 'Space') {
+                e.preventDefault();
+                const btn = document.getElementById('fireworkBtn');
+                btn.click();
+            }
+        });
+
+        // ================================================================
+        // 💖 EFEK SAAT PERTAMA KALI DIBUKA
+        // ================================================================
+
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                createFirework(window.innerWidth / 2, window.innerHeight / 2);
+                showToastPink('💕 Selamat datang, Istriku tercinta!');
+            }, 800);
+            
+            setTimeout(() => {
+                createFirework(window.innerWidth / 3, window.innerHeight / 3);
+            }, 1500);
+            
+            setTimeout(() => {
+                createFirework(window.innerWidth * 2 / 3, window.innerHeight / 3);
+            }, 2000);
+        });
+
+        console.log('💖 Website untuk Istri tercinta siap!');
+        console.log('💕 Klik hati atau tombol untuk kembang api!');
+        console.log('😘 Klik kata-kata cinta untuk pesan spesial!');
+        console.log('👑 Khoirul Al Masrur ❤️ Natasha Putri');
+        console.log('🎹 Piano romantis otomatis diputar!');
+    </script>
+
+</body>
+</html>
